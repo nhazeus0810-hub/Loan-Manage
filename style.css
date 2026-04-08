@@ -1,0 +1,284 @@
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7fbff;
+  --white:#ffffff;
+  --primary:#3466d0;
+  --primary-light:#d5e4ff;
+  --primary-dark:#17396b;
+  --accent:#f48c28;
+  --accent-light:#fff2df;
+  --red:#d94330;
+  --green:#2f8e60;
+  --green-light:#e7f2ea;
+  --border:#d7e0ec;
+  --text:#162c4c;
+  --text-muted:#5c6f91;
+  --shadow:0 10px 30px rgba(52,102,208,0.12);
+  --shadow-lg:0 16px 48px rgba(52,102,208,0.18);
+}
+body{font-family:'IBM Plex Sans',sans-serif;background:#f7fbff;color:var(--text);min-height:100vh;position:relative;overflow-x:hidden}
+
+/* ── LOGIN ── */
+#loginPage{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  background:#3466d0;
+  position:relative;overflow:hidden;
+}
+.login-card{
+  background:#ffffff;border-radius:24px;padding:48px 44px;width:100%;max-width:430px;
+  box-shadow:0 28px 80px rgba(23,57,107,0.18);
+  border:1px solid rgba(255,255,255,0.72);position:relative;z-index:1;
+}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo .icon{
+  width:56px;height:56px;background:var(--primary);border-radius:14px;
+  display:inline-flex;align-items:center;justify-content:center;margin-bottom:12px;
+}
+.login-logo .icon svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2}
+.login-logo h1{font-size:22px;font-weight:600;color:var(--primary-dark)}
+.login-logo p{font-size:12px;color:var(--text-muted);letter-spacing:0.05em;text-transform:uppercase;margin-top:4px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;font-size:12px;font-weight:500;color:var(--text-muted);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:6px}
+.form-group input{
+  width:100%;padding:11px 14px;border:1.5px solid var(--border);border-radius:8px;
+  font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:var(--text);
+  background:var(--bg);outline:none;
+}
+.form-group input:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,95,168,0.1);background:#fff}
+.btn-login{
+  width:100%;padding:13px;background:var(--primary);color:#fff;border:none;border-radius:8px;
+  font-family:'IBM Plex Sans',sans-serif;font-size:15px;font-weight:600;cursor:pointer;
+  margin-top:8px;
+}
+.btn-login:hover{background:var(--primary-dark)}
+.login-error{color:var(--red);font-size:12px;margin-top:6px;display:none}
+
+/* ── MAIN APP ── */
+#app{display:none;min-height:100vh;flex-direction:column;position:relative;}
+.topbar{
+  background:var(--primary);color:#fff;padding:0 24px;height:60px;
+  display:flex;align-items:center;justify-content:space-between;
+  box-shadow:0 6px 24px rgba(23,57,107,0.18);position:sticky;top:0;z-index:100;
+  border-bottom:1px solid rgba(255,255,255,0.18);
+}
+.topbar-left{display:flex;align-items:center;gap:12px}
+.topbar-left svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2}
+.topbar-title{font-size:16px;font-weight:700;letter-spacing:0.02em}
+.topbar-right{display:flex;align-items:center;gap:16px}
+.user-badge{display:flex;align-items:center;gap:8px;font-size:13px}
+.user-avatar{width:32px;height:32px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;color:#fff;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,0.2)}
+.btn-logout{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 14px;border-radius:6px;cursor:pointer;font-size:12px;font-family:'IBM Plex Sans',sans-serif}
+.btn-logout:hover{background:rgba(255,255,255,0.2)}
+
+.main-content{display:flex;flex:1}
+
+/* ── SIDEBAR ── */
+.sidebar{
+  width:220px;background:linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.84) 100%);
+  border-right:1px solid rgba(215,224,236,0.9);
+  padding:20px 0;display:flex;flex-direction:column;gap:4px;flex-shrink:0;
+  box-shadow:inset -2px 0 0 rgba(52,102,208,0.05);
+}
+.nav-item{
+  display:flex;align-items:center;gap:10px;padding:10px 20px;cursor:pointer;
+  font-size:13px;font-weight:500;color:var(--text-muted);border-radius:0;
+  border-left:3px solid transparent;
+}
+.nav-item svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nav-item:hover{background:var(--primary-light);color:var(--primary)}
+.nav-item.active{background:var(--primary-light);color:var(--primary);border-left-color:var(--primary);font-weight:600}
+.nav-section{padding:14px 20px 6px;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--text-muted)}
+
+/* ── PAGES ── */
+.page{display:none;flex:1;padding:28px;overflow-y:auto}
+.page.active{display:block}
+.page-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px}
+.page-title{font-size:20px;font-weight:700;color:var(--primary-dark)}
+.page-sub{font-size:13px;color:var(--text-muted);margin-top:2px}
+
+/* ── CARDS ── */
+.card{background:var(--white);border-radius:12px;padding:24px;box-shadow:var(--shadow);border:1px solid var(--border)}
+.card+.card{margin-top:20px}
+
+/* ── FORM GRID ── */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-grid .full{grid-column:1/-1}
+.field label{display:block;font-size:11px;font-weight:600;color:var(--text-muted);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:6px}
+.field input,.field select{
+  width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;
+  font-family:'IBM Plex Sans',sans-serif;font-size:14px;color:var(--text);
+  background:var(--bg);outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,95,168,0.08);background:#fff}
+.field select{cursor:pointer}
+
+/* ── SCHEDULE TABLE ── */
+.section-title{font-size:13px;font-weight:700;color:var(--primary-dark);letter-spacing:0.04em;text-transform:uppercase;margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--primary-light)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+thead tr{background:var(--primary);color:#fff}
+thead th{padding:10px 12px;text-align:right;font-weight:600;font-size:12px;letter-spacing:0.03em}
+thead th:first-child{text-align:center}
+tbody tr{border-bottom:1px solid var(--border)}
+tbody tr:hover{background:var(--primary-light)}
+tbody tr.total-row{background:var(--accent-light);font-weight:700;color:var(--primary-dark);border-top:2px solid var(--accent)}
+tbody td{padding:9px 12px;text-align:right;font-family:'IBM Plex Mono',monospace;font-size:13px}
+tbody td:first-child{text-align:center;font-family:'IBM Plex Sans',sans-serif}
+.badge-check{color:var(--green);font-size:10px}
+
+/* ── SCHEDULE MODES ── */
+.mode-tabs{display:flex;gap:8px;margin-bottom:18px}
+.mode-tab{
+  padding:7px 18px;border-radius:7px;border:1.5px solid var(--border);
+  font-size:12px;font-weight:600;cursor:pointer;background:var(--bg);color:var(--text-muted);
+  font-family:'IBM Plex Sans',sans-serif;
+}
+.mode-tab.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+
+/* ── BUTTONS ── */
+.btn{
+  padding:10px 22px;border-radius:8px;border:none;cursor:pointer;
+  font-family:'IBM Plex Sans',sans-serif;font-size:13px;font-weight:600;
+  display:inline-flex;align-items:center;gap:7px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+.btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2}
+.btn-primary{background:var(--primary);color:#fff}
+.btn-success{background:var(--green);color:#fff}
+.btn-warning{background:var(--accent);color:#fff}
+.btn-danger{background:var(--red);color:#fff;padding:6px 12px;font-size:12px}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-sm{padding:6px 14px;font-size:12px}
+.btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+/* ── DATABASE TABLE ── */
+.db-table{width:100%;border-collapse:collapse;font-size:13px}
+.db-table thead tr{background:var(--primary-dark);color:#fff}
+.db-table thead th{padding:11px 14px;text-align:left;font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase}
+.db-table tbody tr{border-bottom:1px solid var(--border)}
+.db-table tbody tr:hover{background:var(--primary-light)}
+.db-table tbody td{padding:10px 14px;vertical-align:middle}
+.pill{display:inline-block;padding:2px 10px;border-radius:20px;font-size:11px;font-weight:600}
+.pill-green{background:var(--green-light);color:var(--green)}
+.pill-blue{background:var(--primary-light);color:var(--primary)}
+
+/* ── MODAL ── */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.45);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:14px;width:100%;max-width:680px;max-height:90vh;overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,0.25)}
+.modal-header{padding:20px 24px 16px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fff;z-index:1}
+.modal-header h2{font-size:16px;font-weight:700;color:var(--primary-dark)}
+.modal-close{background:none;border:none;cursor:pointer;font-size:20px;color:var(--text-muted);line-height:1}
+.modal-body{padding:20px 24px 24px}
+
+/* ── STATS CARDS ── */
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:24px}
+.stat-card{background:var(--white);border-radius:10px;padding:18px 20px;box-shadow:var(--shadow);border:1px solid var(--border);position:relative;overflow:hidden}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:var(--primary)}
+.stat-card .stat-label{font-size:11px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:8px}
+.stat-card .stat-val{font-size:26px;font-weight:700;color:var(--primary-dark);font-family:'IBM Plex Mono',monospace}
+.stat-card .stat-sub{font-size:11px;color:var(--text-muted);margin-top:4px}
+
+/* ── UTILS ── */
+.empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:14px}
+.text-right{text-align:right}
+.text-red{color:var(--red)}
+.text-green{color:var(--green)}
+.mt-16{margin-top:16px}
+.sep{height:1px;background:var(--border);margin:20px 0}
+
+/* ══════════════════════════════════════════
+   COMPREHENSIVE HOVER & BACKGROUND EFFECTS
+   ══════════════════════════════════════════ */
+
+/* Sidebar Nav Items - Enhanced Hover */
+.nav-item{position:relative}
+.nav-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary);transform:scaleY(0);transform-origin:center}
+.nav-item:hover::before{transform:scaleY(1)}
+.nav-item:hover{padding-left:22px;background:linear-gradient(90deg,var(--primary-light) 0%,rgba(232,240,251,0) 100%);color:var(--primary)}
+
+/* Database Table - Row Hover Effects */
+.db-table tbody tr{position:relative}
+
+/* Form Fields - Focus & Interaction Effects */
+.field input,.field select{background:var(--bg);position:relative}
+.field input::placeholder,.field select::placeholder{color:var(--text-muted)}
+.field input:hover:not(:focus),.field select:hover:not(:focus){border-color:var(--primary);background:linear-gradient(135deg,var(--bg),var(--primary-light))}
+.field input:focus,.field select:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(26,95,168,0.08);background:#fff}
+.form-group input:focus{background:#fff}
+
+/* Modal - Backdrop & Container Effects */
+.modal{
+  border:1px solid rgba(26,95,168,0.1);
+  background:#fff;
+}
+.modal-header{background:#fff}
+
+/* Modal Content - Hover Effects */
+.modal-body .field input:hover,.modal-body .field select:hover{background:var(--primary-light);border-color:var(--primary)}
+
+/* Buttons - Advanced Hover States */
+.btn{position:relative;overflow:hidden}
+
+/* Card Containers */
+.card{position:relative}
+
+/* Schedule Table - Row Alternation & Hover */
+.db-table tbody tr:nth-child(odd){background:rgba(26,95,168,0.02)}
+.db-table tbody tr:nth-child(even):hover{background:var(--primary-light)}
+.db-table tbody tr:nth-child(odd):hover{background:var(--primary-light)}
+
+/* Photos & Image Containers - Hover Effects */
+#photoPreview,
+.photo-grid-item{
+  position:relative;overflow:hidden;border-radius:8px;
+  background:var(--bg);border:2px dashed var(--border);
+  cursor:pointer;
+}
+#photoPreview:hover,.photo-grid-item:hover{
+  border-color:var(--primary);background:var(--primary-light);
+  box-shadow:0 4px 16px rgba(26,95,168,0.15);
+}
+
+/* Section Backgrounds */
+.page{background:var(--bg);min-height:100vh}
+
+/* Label Styles */
+.field label{display:block}
+
+/* Select/Dropdown - Visual Indicators */
+.field select{appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path fill="%231a5fa8" d="M1 1l5 5 5-5"/></svg>');background-repeat:no-repeat;background-position:right 10px center;background-color:var(--bg);padding-right:32px}
+.field select:hover{background-color:var(--primary-light)}
+
+/* Payment Modal - Special Effects */
+#paymentModal .modal-header{background:linear-gradient(90deg,var(--green-light),var(--primary-light));border-bottom:2px solid var(--green)}
+
+/* Database Export Buttons - Container */
+
+/* Navigation Bar - Bottom Border Animation */
+.topbar::after{
+  content:'';position:absolute;bottom:0;left:0;width:0;height:2px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);
+}
+
+/* User Avatar - Pulse on Hover */
+
+/* Pills - Badge Hover Effects */
+
+/* Page Transition Effects */
+
+/* Topbar Links - Hover Effects */
+.btn-logout{position:relative;overflow:hidden}
+
+/* Toast Notifications */
+.toast-wrapper{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:12px;align-items:flex-end}
+.toast-message{min-width:280px;max-width:360px;padding:14px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,0.15);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;gap:12px;animation:toastIn 0.35s ease forwards}
+.toast-message.success{background:linear-gradient(135deg,#2e7d32,#66bb6a)}
+.toast-message.error{background:linear-gradient(135deg,#d32f2f,#f44336)}
+.toast-message.info{background:linear-gradient(135deg,#1e88e5,#42a5f5)}
+.toast-message .toast-icon{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.18);font-size:16px}
+
+/* Mode Tabs - Active State Animation */
+.mode-tab{position:relative}
+.mode-tab.active{box-shadow:0 4px 12px rgba(26,95,168,0.3)}
+
+/* Schedule Title - Border Animation */
+.section-title{position:relative;padding-bottom:10px}

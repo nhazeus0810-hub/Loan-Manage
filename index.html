@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loan Management System</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@300;400;500;600;700&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/SheetJS/0.18.5/xlsx.full.min.js"></script>
+</head>
+<body>
+
+<!-- ════════════════ LOGIN PAGE ════════════════ -->
+<div id="loginPage">
+  <div class="login-card">
+    <div class="login-logo">
+      <div class="icon">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </div>
+      <h1>Loan Management</h1>
+      <p>Finance System · Authorized Access</p>
+    </div>
+    <div class="form-group">
+      <label>Username</label>
+      <input type="text" id="loginUser" placeholder="admin" autocomplete="username">
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="loginPass" placeholder="••••••••" autocomplete="current-password">
+      <div class="login-error" id="loginError">Invalid username or password.</div>
+    </div>
+    <button class="btn-login" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- ════════════════ MAIN APP ════════════════ -->
+<div id="app" style="display:none;flex-direction:column">
+  <!-- Topbar -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      <span class="topbar-title">Loan Management System</span>
+    </div>
+    <div class="topbar-right">
+      <div style="display:flex;align-items:center;gap:12px;padding-right:12px;border-right:1px solid rgba(255,255,255,0.2)">
+        <select id="langSelector" onchange="setLanguage(this.value)" style="background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.3);color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;cursor:pointer;font-family:'IBM Plex Sans',sans-serif">
+          <option value="en">English</option>
+          <option value="kh">Khmer</option>
+          <option value="zh">中文</option>
+        </select>
+      </div>
+      <div class="user-badge">
+        <div class="user-avatar" id="userAvatar">A</div>
+        <span id="userNameDisplay">Admin</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()">Logout</button>
+    </div>
+  </div>
+
+  <div class="main-content">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="nav-section">Menu</div>
+      <div class="nav-item active" onclick="showPage('dashboard')">
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        Dashboard
+      </div>
+      <div class="nav-item" onclick="showPage('create')">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>
+        New Loan
+      </div>
+    </div>
+
+    <!-- Pages -->
+    <div style="flex:1;display:flex;flex-direction:column">
+
+      <!-- ── DASHBOARD ── -->
+      <div class="page active" id="page-dashboard">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-sub">Track loans and daily borrowing activity</div>
+          </div>
+        </div>
+        
+        <!-- Date Filter -->
+        <div class="card" style="background:linear-gradient(135deg,#1a5fa8 0%,#0d3d73 100%);color:#fff;margin-bottom:20px">
+          <div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap">
+            <div style="flex:1;min-width:200px">
+              <label style="font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;opacity:0.9;display:block;margin-bottom:8px">Select Date</label>
+              <input type="date" id="dashDate" onchange="refreshDashboard()" style="background:#fff;color:#1a2333;border:none;padding:10px 12px;border-radius:8px;width:100%;font-size:14px">
+            </div>
+            <button class="btn" style="background:#fff;color:#1a5fa8;font-weight:700;padding:10px 18px" onclick="dashShowToday()">Today</button>
+            <button class="btn" style="background:rgba(255,255,255,0.2);border:2px solid #fff;color:#fff;padding:8px 16px" onclick="dashShowAll()">All Records</button>
+          </div>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">Total Borrowed</div>
+            <div class="stat-val" id="statCount" style="color:#e53935">$0</div>
+            <div class="stat-sub" id="statCountSub">Today's total</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Total Interest</div>
+            <div class="stat-val" id="statInterest" style="color:#2e7d32">$0</div>
+            <div class="stat-sub">Expected return</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Borrowers</div>
+            <div class="stat-val" id="statBorrowers">0</div>
+            <div class="stat-sub">Active loans</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="section-title" id="dashTableTitle">Today's Loans</div>
+          <div id="dashRecent"><div class="empty">No records yet. Create a new loan to get started.</div></div>
+        </div>
+      </div>
+
+      <!-- ── CREATE LOAN ── -->
+      <div class="page" id="page-create">
+        <div class="page-header">
+          <div>
+            <div class="page-title">New Loan Record</div>
+            <div class="page-sub">Enter borrower details and generate repayment schedule</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="section-title">Customer Details</div>
+          <div style="display:grid;grid-template-columns:120px 1fr;gap:24px;align-items:start;margin-bottom:20px">
+            <div style="display:flex;flex-direction:column;align-items:center">
+              <div id="photoPreview" style="width:100px;height:100px;border-radius:12px;background:var(--primary-light);border:2px dashed var(--primary);display:flex;align-items:center;justify-content:center;cursor:pointer;margin-bottom:8px;overflow:hidden;font-size:32px;color:var(--primary);object-fit:cover" onclick="document.getElementById('f_photo').click()">
+                📸
+              </div>
+              <input type="file" id="f_photo" accept="image/*" style="display:none" onchange="handlePhotoUpload(this)">
+              <span style="font-size:11px;color:var(--text-muted);text-align:center;margin-top:4px">Click to add photo</span>
+            </div>
+            <div class="form-grid">
+              <div class="field">
+                <label>Full Name *</label>
+                <input type="text" id="f_name" placeholder="e.g. Nara Som" oninput="clearSchedule()">
+              </div>
+              <div class="field">
+                <label>National ID / Card</label>
+                <input type="text" id="f_idcard" placeholder="e.g. 123456789" oninput="clearSchedule()">
+              </div>
+              <div class="field">
+                <label>Phone Number</label>
+                <input type="tel" id="f_phone" placeholder="e.g. +855-12-345-678" oninput="clearSchedule()">
+              </div>
+              <div class="field">
+                <label>Email</label>
+                <input type="email" id="f_email" placeholder="e.g. nara@example.com" oninput="clearSchedule()">
+              </div>
+              <div class="field" style="grid-column:1/-1">
+                <label>Address</label>
+                <input type="text" id="f_address" placeholder="e.g. 123 Main Street, City" oninput="clearSchedule()">
+              </div>
+          </div>
+        </div>
+        
+        <div class="card">
+          <div class="section-title">Loan Details</div>
+          <div class="form-grid">
+            <div class="field">
+              <label>Loan Date *</label>
+              <input type="date" id="f_date" oninput="clearSchedule()">
+            </div>
+            <div class="field">
+              <label>Amount ($) *</label>
+              <input type="number" id="f_amount" placeholder="e.g. 3000" min="1" oninput="clearSchedule()">
+            </div>
+            <div class="field">
+              <label>Duration (months) *</label>
+              <input type="number" id="f_duration" placeholder="e.g. 6" min="1" oninput="clearSchedule()">
+            </div>
+            <div class="field">
+              <label>Interest Rate (% / month) *</label>
+              <input type="number" id="f_interest" placeholder="e.g. 5" min="0" step="0.1" oninput="clearSchedule()">
+            </div>
+            <div class="field">
+              <label for="f_interval">Payment Interval (months)</label>
+              <select id="f_interval" onchange="clearSchedule()">
+                <option value="1">1 month per payment</option>
+                <option value="2">2 months per payment</option>
+                <option value="3">3 months per payment</option>
+                <option value="6">6 months per payment</option>
+                <option value="12">12 months per payment</option>
+              </select>
+            </div>
+            <div class="field" style="grid-column:1/-1">
+              <label>Schedule Mode *</label>
+              <select id="f_mode" onchange="clearSchedule()">
+                <option value="flat">Flat Interest (equal interest each month)</option>
+                <option value="declining">Declining Balance (interest on remaining)</option>
+              </select>
+            </div>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" onclick="generateSchedule()">
+              <svg viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+              Generate Schedule
+            </button>
+          </div>
+        </div>
+
+        <!-- Schedule preview -->
+        <div class="card mt-16" id="scheduleCard" style="display:none">
+          <div class="section-title" id="scheduleTitle">Repayment Schedule</div>
+          <div id="scheduleTableWrap"></div>
+        </div>
+      </div>
+
+        
+    </div><!-- end pages wrapper -->
+  </div>
+</div>
+
+<!-- ── SHOW MODAL ── -->
+<div class="modal-overlay" id="showModal">
+  <div class="modal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Repayment Schedule</h2>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-primary btn-sm" onclick="exportRecordToPDF()" style="font-size:12px;padding:6px 12px">
+          <svg viewBox="0 0 24 24" style="width:14px;height:14px;display:inline;margin-right:4px"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          PDF
+        </button>s
+        <button class="modal-close" onclick="closeModal()" style="font-size:20px;width:32px;height:32px;padding:0">&times;</button>
+      </div>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<!-- ── PAYMENT MODAL ── -->
+<div class="modal-overlay" id="paymentModal">
+  <div class="modal" style="max-width:500px">
+    <div class="modal-header">
+      <div>
+        <h2 id="paymentTitle" style="margin:0">Record Payment</h2>
+        <p style="font-size:12px;color:var(--text-muted);margin-top:4px;margin:0">Pay back the loan amount</p>
+      </div>
+      <button class="modal-close" onclick="closePaymentModal()" style="font-size:20px;width:32px;height:32px;padding:0">&times;</button>
+    </div>
+    <div class="modal-body">
+      <div style="background:var(--primary-light);padding:14px;border-radius:8px;margin-bottom:18px">
+        <div style="font-size:12px;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:4px">Remaining Balance</div>
+        <div style="font-size:24px;font-weight:700;color:var(--primary-dark);font-family:'IBM Plex Mono',monospace" id="payRemaining">$0</div>
+      </div>
+      
+      <div class="form-grid">
+        <div class="field" style="grid-column:1/-1">
+          <label>Payment Amount ($)</label>
+          <input type="number" id="payAmount" placeholder="e.g. 500" min="0.01" step="0.01" oninput="updatePaymentPreview()">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>Payment Date</label>
+          <input type="date" id="payDate">
+        </div>
+        <div class="field" style="grid-column:1/-1">
+          <label>Notes (optional)</label>
+          <input type="text" id="payNotes" placeholder="Payment via cash, check, etc.">
+        </div>
+      </div>
+      
+      <div style="background:#f0f4f8;padding:12px;border-radius:8px;margin:16px 0;font-size:12px;color:var(--text-muted)">
+        <strong style="color:var(--text)">Remaining after payment:</strong>
+        <div style="font-size:16px;font-weight:700;color:var(--primary-dark);margin-top:4px;font-family:'IBM Plex Mono',monospace">$<span id="payPreview">0.00</span></div>
+      </div>
+      
+      <div style="display:flex;gap:10px;margin-top:20px">
+        <button class="btn btn-success" style="flex:1;justify-content:center" onclick="submitPayment()">Record Payment</button>
+        <button class="btn" style="flex:1;justify-content:center;background:var(--border);color:var(--text)" onclick="closePaymentModal()">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-wrapper" id="toastWrapper"></div>
+<script src="main.js"></script>
+<script>
+  // Set language selector to current language on page load
+  document.addEventListener('DOMContentLoaded', function() {
+    document.getElementById('langSelector').value = currentLang;
+  });
+</script>
+</body>
+</html>
