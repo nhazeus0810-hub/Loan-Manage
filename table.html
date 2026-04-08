@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+        body {
+            background: #f4f7fb;
+            color: #8a8b8d;
+            padding: 24px;
+        }
+
+        table#myTable {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 760px;
+            background: #ffffff;
+        }
+
+        #myTable th,
+        #myTable td {
+            padding: 10px 12px;
+            border: 1px solid #d9e0ea;
+            text-align: left;
+        }
+
+        #myTable tr:nth-child(odd) {
+            background: #ffffff;
+        }
+
+        #myTable tr:nth-child(even) {
+            background: #f2f6fb;
+        }
+
+        #myTable tr:first-child {
+            background: #323537;
+            color: #ffffff;
+        }
+
+        #myTable tr:first-child th {
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        #myTable tr.summary-row td {
+            color: red;
+            background: transparent;
+            border-top: 2px solid #d9e0ea;
+            font-weight: 200;
+        }
+    </style>
+</head>
+
+<body>
+    Month: <input type="number" id="txtmonth" />
+    <button onclick="Show()">Show</button>
+    <br><br>
+
+    <table id="myTable" border="1" cellspacing="0"><<table>
+    <script>
+        
+        function Show(){
+            let m = document.getElementById('txtmonth').value;
+            let amt = 1000;
+            let interest = 2;
+            amt = amt / m;
+            interest = amt * interest / 100;
+            Generate(m, amt, interest);  
+        }
+        function Generate(month, amt, interest){
+            let html = "";
+            html = `<tr>`;
+            html += `<th>No</th>`;
+            html += `<th>Date</th>`;
+            html += `<th>Amount</th>`;
+            html += `<th>Interest</th>`;
+            html += `<th>Total</th>`;
+            html += `</tr>`;
+            
+            for (let i = 1; i <= month; i++) {
+                html += `<tr>`;
+                html += `<td>${i}</td>`;
+                html += `<td>Date</td>`;
+                html += `<td>${amt.toFixed(2)}</td>`;
+                html += `<td>${interest.toFixed(2)}</td>`;
+                html += `<td>${(amt + interest).toFixed(2)}</td>`;
+                html += `</tr>`;
+            }
+
+            const totalAmount = amt * month;
+            const totalInterest = interest * month;
+            const total = totalAmount + totalInterest;
+
+            html += `<tr class="summary-row">`;
+            html += `<td colspan="2">Total</td>`;
+            html += `<td>${totalAmount.toFixed(2)}</td>`;
+            html += `<td>${totalInterest.toFixed(2)}</td>`;
+            html += `<td>${total.toFixed(2)}</td>`;
+            html += `</tr>`;
+
+            document.getElementById("myTable").innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>
